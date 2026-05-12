@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHHAAP 2026 — Experiential Craft Exhibition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --clay:    #C8734A;
+  --sand:    #F5ECD8;
+  --bark:    #8B5E3C;
+  --earth:   #4A3020;
+  --sage:    #5A9068;
+  --mustard: #D4A840;
+  --cream:   #FBF5EC;
+  --ink:     #2A1A0A;
+  --mist:    #E8DCC8;
+  --terr:    #B05535;
+  --food-amber: #E07B3A;
+  --white:   #FFFFFF;
+  --light-overlay: rgba(251,245,236,0.92);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── HERO ─────────────────────────────────────────── */
+#hero {
+  min-height: 100svh;
+  background: var(--earth);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 2rem;
+}
+
+.hero-pattern {
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(200,115,74,0.12) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(200,115,74,0.12) 40px);
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-block;
+  border: 1px solid rgba(212,168,64,0.6);
+  color: var(--mustard);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  padding: 6px 18px;
+  border-radius: 30px;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.8s ease both;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 12vw, 8rem);
+  color: var(--sand);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  animation: fadeUp 0.9s ease 0.1s both;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--clay);
+}
+
+.hero-sub {
+  font-size: clamp(0.85rem, 2.5vw, 1.05rem);
+  color: rgba(245,236,216,0.65);
+  margin-top: 1.2rem;
+  letter-spacing: 0.04em;
+  font-weight: 300;
+  animation: fadeUp 1s ease 0.2s both;
+}
+
+.hero-cta-row {
+  display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+  margin-top: 2.5rem;
+  animation: fadeUp 1.1s ease 0.3s both;
+}
+
+.btn-primary {
+  background: var(--clay);
+  color: var(--sand);
+  padding: 13px 28px;
+  border-radius: 40px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border: none; cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  display: inline-block;
+}
+.btn-primary:hover { background: var(--terr); transform: translateY(-2px); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--sand);
+  padding: 12px 28px;
+  border-radius: 40px;
+  font-size: 0.88rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border: 1px solid rgba(245,236,216,0.35);
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s;
+  display: inline-block;
+}
+.btn-outline:hover { border-color: var(--sand); transform: translateY(-2px); }
+
+.hero-stats {
+  display: flex; gap: 2.5rem; flex-wrap: wrap; justify-content: center;
+  margin-top: 3.5rem;
+  animation: fadeUp 1.2s ease 0.4s both;
+}
+.hero-stat { text-align: center; }
+.hero-stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: var(--sand);
+  font-weight: 700;
+}
+.hero-stat-label { font-size: 0.7rem; color: rgba(245,236,216,0.5); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; }
+
+.scroll-hint {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  color: rgba(245,236,216,0.4); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+  animation: fadeUp 1.5s ease 0.6s both;
+}
+.scroll-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, rgba(245,236,216,0.4), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+/* ── NAV ──────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 14px 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background 0.3s, backdrop-filter 0.3s;
+}
+nav.scrolled {
+  background: rgba(42,26,10,0.92);
+  backdrop-filter: blur(12px);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--sand);
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+.nav-links {
+  display: flex; gap: 24px; list-style: none;
+}
+.nav-links a {
+  color: rgba(245,236,216,0.7);
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--sand); }
+.nav-ticket {
+  background: var(--clay);
+  color: var(--sand);
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.nav-ticket:hover { background: var(--terr); }
+.hamburger {
+  display: none;
+  flex-direction: column; gap: 5px; cursor: pointer;
+  background: none; border: none; padding: 4px;
+}
+.hamburger span { display: block; width: 22px; height: 1.5px; background: var(--sand); border-radius: 2px; transition: all 0.3s; }
+.mobile-menu {
+  display: none;
+  position: fixed; inset: 0; z-index: 99;
+  background: rgba(42,26,10,0.97);
+  flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  color: var(--sand); text-decoration: none;
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-style: italic;
+}
+.close-menu {
+  position: absolute; top: 1.5rem; right: 5%;
+  background: none; border: none; color: var(--sand); font-size: 2rem; cursor: pointer;
+}
+
+/* ── SECTIONS ─────────────────────────────────────── */
+section { padding: 5rem 5%; }
+
+.section-tag {
+  display: inline-block;
+  font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--clay); margin-bottom: 0.75rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.1;
+  color: var(--earth);
+}
+.section-body {
+  font-size: 0.95rem; line-height: 1.75;
+  color: #6A4A30; max-width: 56ch;
+  margin-top: 1rem;
+}
+
+/* ── MAP SECTION ───────────────────────────────────── */
+#map-section { background: var(--earth); color: var(--sand); }
+#map-section .section-tag { color: var(--mustard); }
+#map-section .section-title { color: var(--sand); }
+#map-section .section-body { color: rgba(245,236,216,0.65); }
+
+.map-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem; margin-top: 3rem;
+  align-items: start;
+}
+@media (max-width: 768px) { .map-grid { grid-template-columns: 1fr; } }
+
+.map-svg-wrap {
+  border: 1px solid rgba(200,115,74,0.3);
+  border-radius: 12px; overflow: hidden;
+  background: rgba(255,255,255,0.03);
+}
+
+.map-legend { display: flex; flex-direction: column; gap: 1rem; }
+.legend-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 14px 16px;
+  border: 0.5px solid rgba(245,236,216,0.12);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.legend-item:hover, .legend-item.active {
+  background: rgba(200,115,74,0.12);
+  border-color: rgba(200,115,74,0.4);
+}
+.legend-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; margin-top: 3px; }
+.legend-name { font-size: 0.88rem; font-weight: 500; color: var(--sand); }
+.legend-desc { font-size: 0.75rem; color: rgba(245,236,216,0.5); margin-top: 2px; line-height: 1.5; }
+
+/* ── ZONES ──────────────────────────────────────────── */
+#zones { background: var(--cream); }
+
+.zones-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-top: 3rem;
+}
+.zone-card {
+  border: 0.5px solid rgba(139,94,60,0.2);
+  border-radius: 14px;
+  padding: 1.5rem;
+  background: var(--white);
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative; overflow: hidden;
+}
+.zone-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--zone-color, var(--clay));
+}
+.zone-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(139,94,60,0.12); }
+.zone-icon { font-size: 1.6rem; margin-bottom: 0.75rem; }
+.zone-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--earth); margin-bottom: 0.4rem; }
+.zone-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--clay); margin-bottom: 0.6rem; }
+.zone-desc { font-size: 0.82rem; line-height: 1.65; color: #6A4A30; }
+.zone-count {
+  display: inline-block;
+  margin-top: 1rem; font-size: 0.75rem; font-weight: 500;
+  background: var(--sand); color: var(--bark); padding: 4px 12px; border-radius: 20px;
+}
+
+/* ── TRAILS ──────────────────────────────────────────── */
+#trails { background: var(--earth); }
+#trails .section-title { color: var(--sand); }
+#trails .section-tag { color: var(--mustard); }
+#trails .section-body { color: rgba(245,236,216,0.6); }
+
+.trails-tabs {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2.5rem; margin-bottom: 2rem;
+}
+.trail-tab {
+  padding: 8px 18px; border-radius: 30px; font-size: 0.8rem; font-weight: 500;
+  cursor: pointer; border: 1px solid rgba(245,236,216,0.2);
+  color: rgba(245,236,216,0.6); background: transparent;
+  transition: all 0.2s;
+}
+.trail-tab.active, .trail-tab:hover {
+  color: var(--earth); border-color: transparent;
+}
+
+.trail-content {
+  display: none;
+  animation: fadeUp 0.4s ease;
+}
+.trail-content.active { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+@media (max-width: 768px) { .trail-content.active { grid-template-columns: 1fr; } }
+
+.trail-stops { display: flex; flex-direction: column; gap: 0; }
+.trail-stop {
+  display: flex; gap: 16px; position: relative; padding-bottom: 20px;
+}
+.trail-stop:last-child { padding-bottom: 0; }
+.trail-stop-left { display: flex; flex-direction: column; align-items: center; }
+.trail-stop-num {
+  width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 500; color: var(--earth); flex-shrink: 0;
+}
+.trail-stop-line { width: 1px; flex: 1; background: rgba(245,236,216,0.15); margin-top: 4px; }
+.trail-stop-text { padding-top: 4px; }
+.trail-stop-name { font-size: 0.88rem; font-weight: 500; color: var(--sand); }
+.trail-stop-sub { font-size: 0.75rem; color: rgba(245,236,216,0.5); margin-top: 2px; }
+
+.trail-info-card {
+  border: 0.5px solid rgba(245,236,216,0.15); border-radius: 12px; padding: 1.5rem;
+}
+.trail-info-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--sand); margin-bottom: 0.5rem; }
+.trail-info-stat { font-size: 0.78rem; color: rgba(245,236,216,0.5); margin-bottom: 1rem; }
+.trail-info-body { font-size: 0.82rem; line-height: 1.65; color: rgba(245,236,216,0.6); }
+.trail-tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1rem; }
+.trail-tag { font-size: 0.7rem; padding: 4px 10px; border-radius: 20px; font-weight: 500; }
+
+/* ── DIGITAL NAV ─────────────────────────────────────── */
+#digital { background: var(--cream); }
+
+.digital-grid {
+  display: grid; grid-template-columns: 1fr 1.5fr; gap: 3.5rem;
+  margin-top: 3rem; align-items: start;
+}
+@media (max-width: 768px) { .digital-grid { grid-template-columns: 1fr; } }
+
+.phone-mockup {
+  background: var(--earth);
+  border-radius: 36px; padding: 18px;
+  border: 2px solid rgba(139,94,60,0.3);
+  max-width: 240px; margin: 0 auto;
+  box-shadow: 0 40px 80px rgba(74,48,32,0.2);
+}
+.phone-notch { width: 60px; height: 6px; background: rgba(245,236,216,0.15); border-radius: 3px; margin: 0 auto 14px; }
+.phone-screen-wrap {
+  background: #FBF0E0; border-radius: 20px; overflow: hidden; min-height: 380px;
+}
+.app-header {
+  background: var(--earth); padding: 12px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.app-header-title { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--sand); }
+.app-header-icon { width: 24px; height: 24px; border-radius: 50%; background: var(--clay); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; color: var(--sand); }
+.app-you-are-here {
+  background: rgba(200,115,74,0.15); margin: 10px; border-radius: 8px;
+  padding: 8px 10px; font-size: 0.68rem; color: #8B3820; text-align: center;
+}
+.app-section-label { font-size: 0.65rem; font-weight: 500; color: #8B3820; padding: 0 10px; margin-top: 8px; margin-bottom: 4px; }
+.app-trail-item {
+  margin: 4px 10px; background: rgba(255,255,255,0.7); border-radius: 8px;
+  padding: 8px 10px; font-size: 0.68rem; color: #3A2810;
+  display: flex; justify-content: space-between; align-items: center;
+  cursor: pointer; transition: background 0.15s;
+}
+.app-trail-item:hover { background: rgba(200,115,74,0.15); }
+.app-alert {
+  margin: 8px 10px; background: rgba(212,168,64,0.15); border-radius: 6px;
+  padding: 6px 10px; font-size: 0.62rem; color: #7A5800;
+}
+.app-nav { display: flex; justify-content: space-around; padding: 10px 0 4px; border-top: 0.5px solid rgba(139,94,60,0.15); background: rgba(255,255,255,0.5); }
+.app-nav-item { text-align: center; font-size: 0.55rem; color: #8B6A40; cursor: pointer; }
+.app-nav-item.act { color: var(--clay); }
+.app-nav-item div { font-size: 1rem; margin-bottom: 2px; }
+
+.features-list { display: flex; flex-direction: column; gap: 1rem; }
+.feature-item {
+  display: flex; gap: 16px; padding: 1.2rem;
+  border: 0.5px solid rgba(139,94,60,0.18); border-radius: 10px;
+  transition: background 0.2s;
+}
+.feature-item:hover { background: rgba(200,115,74,0.06); }
+.feature-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0; background: var(--sand);
+}
+.feature-name { font-size: 0.88rem; font-weight: 500; color: var(--earth); margin-bottom: 3px; }
+.feature-desc { font-size: 0.78rem; line-height: 1.5; color: #6A4A30; }
+
+/* ── SCHEDULE ─────────────────────────────────────── */
+#schedule { background: #F0E8D8; }
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem; margin-top: 2.5rem;
+}
+.schedule-block {
+  background: var(--white); border-radius: 12px; padding: 1.25rem;
+  border: 0.5px solid rgba(139,94,60,0.15);
+}
+.sch-time { font-size: 0.7rem; letter-spacing: 0.1em; color: var(--clay); text-transform: uppercase; font-weight: 500; margin-bottom: 0.4rem; }
+.sch-name { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--earth); margin-bottom: 0.3rem; }
+.sch-loc { font-size: 0.75rem; color: #8B6A40; }
+.sch-tag { display: inline-block; margin-top: 0.75rem; font-size: 0.65rem; padding: 3px 10px; border-radius: 20px; font-weight: 500; }
+
+/* ── STALL CTA ─────────────────────────────────────── */
+#register { background: var(--clay); }
+.register-inner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+}
+@media (max-width: 768px) { .register-inner { grid-template-columns: 1fr; } }
+#register .section-tag { color: rgba(245,236,216,0.6); }
+#register .section-title { color: var(--sand); }
+#register .section-body { color: rgba(245,236,216,0.7); }
+
+.register-form { display: flex; flex-direction: column; gap: 12px; }
+.form-input {
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(245,236,216,0.25);
+  border-radius: 8px; padding: 12px 16px; font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem; color: var(--sand); outline: none;
+  transition: border-color 0.2s;
+}
+.form-input::placeholder { color: rgba(245,236,216,0.4); }
+.form-input:focus { border-color: rgba(245,236,216,0.6); }
+.form-select {
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(245,236,216,0.25);
+  border-radius: 8px; padding: 12px 16px; font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem; color: var(--sand); outline: none;
+  transition: border-color 0.2s; appearance: none; cursor: pointer;
+}
+.form-select option { background: var(--earth); color: var(--sand); }
+.form-btn {
+  background: var(--earth); color: var(--sand); border: none;
+  border-radius: 8px; padding: 13px; font-size: 0.9rem; font-weight: 500;
+  cursor: pointer; font-family: 'DM Sans', sans-serif;
+  transition: opacity 0.2s, transform 0.15s;
+  letter-spacing: 0.04em;
+}
+.form-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+.success-msg {
+  display: none; background: rgba(90,144,104,0.2); border: 1px solid rgba(90,144,104,0.4);
+  border-radius: 8px; padding: 14px; color: var(--sand); font-size: 0.88rem; text-align: center;
+}
+
+/* ── FOOTER ─────────────────────────────────────────── */
+footer {
+  background: var(--earth); padding: 3rem 5% 2rem;
+  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2.5rem;
+}
+@media (max-width: 640px) { footer { grid-template-columns: 1fr; } }
+.footer-brand { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--sand); margin-bottom: 0.75rem; }
+.footer-tagline { font-size: 0.8rem; color: rgba(245,236,216,0.45); line-height: 1.6; }
+.footer-col-title { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--clay); margin-bottom: 0.75rem; }
+.footer-links { display: flex; flex-direction: column; gap: 0.5rem; }
+.footer-links a { font-size: 0.82rem; color: rgba(245,236,216,0.5); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--sand); }
+.footer-bottom {
+  background: var(--earth); padding: 1.25rem 5%;
+  border-top: 0.5px solid rgba(245,236,216,0.08);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.footer-bottom p { font-size: 0.72rem; color: rgba(245,236,216,0.3); }
+
+/* ── ANIMATIONS ──────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 0.9; }
+}
+
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE NAV ───────────────────────────────────── */
+@media (max-width: 768px) {
+  .nav-links, .nav-ticket { display: none; }
+  .hamburger { display: flex; }
+}
+
+/* ── UTILITY ─────────────────────────────────────────── */
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#hero">CHHAAP '26</a>
+  <ul class="nav-links">
+    <li><a href="#map-section">Site Map</a></li>
+    <li><a href="#zones">Zones</a></li>
+    <li><a href="#trails">Trails</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#digital">App</a></li>
+  </ul>
+  <a class="nav-ticket" href="#register">Register Stall</a>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-menu" id="closeMenu">✕</button>
+  <a href="#map-section" onclick="closeMobileMenu()">Site Map</a>
+  <a href="#zones" onclick="closeMobileMenu()">Zones</a>
+  <a href="#trails" onclick="closeMobileMenu()">Trails</a>
+  <a href="#schedule" onclick="closeMobileMenu()">Schedule</a>
+  <a href="#digital" onclick="closeMobileMenu()">App</a>
+  <a href="#register" onclick="closeMobileMenu()" style="color:var(--clay)">Register Stall</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-badge">Sabarmati Riverfront · Ahmedabad · 2026</div>
+  <h1 class="hero-title">CHHAAP<br><em>2026</em></h1>
+  <p class="hero-sub">India's Premier Experiential Craft Exhibition<br>100 Artisans · 5 Curated Trails · Riverfront Setting</p>
+  <div class="hero-cta-row">
+    <a class="btn-primary" href="#zones">Explore the Site</a>
+    <a class="btn-outline" href="#trails">View Trails</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">100+</div>
+      <div class="hero-stat-label">Artisan Stalls</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">18</div>
+      <div class="hero-stat-label">Food Stalls</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">5</div>
+      <div class="hero-stat-label">Curated Trails</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">3</div>
+      <div class="hero-stat-label">Days</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- SITE MAP -->
+<section id="map-section">
+  <div class="reveal">
+    <div class="section-tag">Exhibition Masterplan</div>
+    <h2 class="section-title">The Site at a Glance</h2>
+    <p class="section-body">Designed for intuitive movement, each zone flows naturally into the next — from Gate 4 entry through immersive craft lawns to the riverfront promenade.</p>
+  </div>
+  <div class="map-grid mt-3 reveal">
+    <div class="map-svg-wrap">
+      <svg width="100%" viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg" aria-label="CHHAAP 2026 site map">
+        <!-- River -->
+        <rect x="0" y="318" width="400" height="42" fill="#3A6A9A" opacity="0.35"/>
+        <text x="200" y="343" text-anchor="middle" font-size="10" fill="#8BC8E8" font-family="'DM Sans',sans-serif">~ ~ ~ Sabarmati Riverfront ~ ~ ~</text>
+        <!-- Site boundary -->
+        <rect x="8" y="10" width="384" height="308" rx="6" fill="rgba(251,245,236,0.06)" stroke="rgba(200,115,74,0.4)" stroke-width="1" stroke-dasharray="5 3"/>
+        <!-- Pathway horizontal -->
+        <rect x="8" y="178" width="228" height="15" rx="0" fill="#6A4A30" opacity="0.4"/>
+        <!-- Pathway top -->
+        <rect x="8" y="16" width="250" height="12" rx="0" fill="#6A4A30" opacity="0.3"/>
+        <!-- LAWN 2 -->
+        <rect x="14" y="32" width="220" height="140" rx="8" fill="#5A9068" opacity="0.2"/>
+        <rect x="14" y="32" width="220" height="140" rx="8" fill="none" stroke="#5A9068" stroke-width="1" stroke-dasharray="3 2"/>
+        <text x="124" y="60" text-anchor="middle" font-size="10" fill="#7AD898" font-weight="500" font-family="'DM Sans',sans-serif">LAWN 2 — Heritage Craft</text>
+        <!-- Lawn 2 stall dots -->
+        <g fill="#C8734A" opacity="0.7">
+          <rect x="24" y="72" width="24" height="18" rx="3"/><rect x="54" y="72" width="24" height="18" rx="3"/><rect x="84" y="72" width="24" height="18" rx="3"/>
+          <rect x="114" y="72" width="24" height="18" rx="3"/><rect x="144" y="72" width="24" height="18" rx="3"/><rect x="174" y="72" width="24" height="18" rx="3"/>
+          <rect x="34" y="97" width="24" height="18" rx="3"/><rect x="64" y="97" width="24" height="18" rx="3"/><rect x="94" y="97" width="24" height="18" rx="3"/>
+          <rect x="124" y="97" width="24" height="18" rx="3"/><rect x="154" y="97" width="24" height="18" rx="3"/>
+          <rect x="24" y="122" width="24" height="18" rx="3"/><rect x="54" y="122" width="24" height="18" rx="3"/><rect x="84" y="122" width="24" height="18" rx="3"/>
+          <rect x="114" y="122" width="24" height="18" rx="3"/><rect x="144" y="122" width="24" height="18" rx="3"/>
+        </g>
+        <!-- Food in lawn 2 -->
+        <rect x="188" y="97" width="24" height="18" rx="3" fill="#E07B3A" opacity="0.9"/>
+        <rect x="188" y="122" width="24" height="18" rx="3" fill="#E07B3A" opacity="0.9"/>
+        <!-- LAWN 1 -->
+        <rect x="14" y="196" width="220" height="116" rx="8" fill="#5A9068" opacity="0.15"/>
+        <rect x="14" y="196" width="220" height="116" rx="8" fill="none" stroke="#5A9068" stroke-width="1" stroke-dasharray="3 2"/>
+        <text x="124" y="218" text-anchor="middle" font-size="10" fill="#7AD898" font-weight="500" font-family="'DM Sans',sans-serif">LAWN 1 — Interactive Craft</text>
+        <g fill="#C8734A" opacity="0.7">
+          <rect x="24" y="228" width="24" height="18" rx="3"/><rect x="54" y="228" width="24" height="18" rx="3"/><rect x="84" y="228" width="24" height="18" rx="3"/>
+          <rect x="114" y="228" width="24" height="18" rx="3"/><rect x="144" y="228" width="24" height="18" rx="3"/>
+          <rect x="24" y="253" width="24" height="18" rx="3"/><rect x="54" y="253" width="24" height="18" rx="3"/><rect x="84" y="253" width="24" height="18" rx="3"/>
+          <rect x="114" y="253" width="24" height="18" rx="3"/><rect x="144" y="253" width="24" height="18" rx="3"/>
+          <rect x="24" y="278" width="24" height="18" rx="3"/><rect x="54" y="278" width="24" height="18" rx="3"/>
+        </g>
+        <rect x="178" y="228" width="24" height="18" rx="3" fill="#E07B3A" opacity="0.9"/>
+        <rect x="178" y="253" width="24" height="18" rx="3" fill="#E07B3A" opacity="0.9"/>
+        <!-- GATE 4 -->
+        <rect x="8" y="285" width="55" height="28" rx="5" fill="#8B5E3C"/>
+        <text x="35" y="302" text-anchor="middle" font-size="9" fill="#FFF5E8" font-weight="500" font-family="'DM Sans',sans-serif">GATE 4</text>
+        <!-- WC -->
+        <rect x="70" y="290" width="32" height="20" rx="4" fill="#5A8080" opacity="0.7"/>
+        <text x="86" y="303" text-anchor="middle" font-size="8" fill="#C8E8D8" font-family="'DM Sans',sans-serif">WC</text>
+        <!-- STAGE -->
+        <rect x="244" y="100" width="68" height="128" rx="8" fill="#C8734A" opacity="0.18"/>
+        <rect x="244" y="100" width="68" height="128" rx="8" fill="none" stroke="#C8734A" stroke-width="1.5"/>
+        <text x="278" y="166" text-anchor="middle" font-size="11" fill="#E8A880" font-weight="500" font-family="'DM Sans',sans-serif">OPEN</text>
+        <text x="278" y="180" text-anchor="middle" font-size="11" fill="#E8A880" font-weight="500" font-family="'DM Sans',sans-serif">STAGE</text>
+        <!-- Seminar Hall -->
+        <rect x="318" y="28" width="72" height="60" rx="6" fill="#8B7CC4" opacity="0.2"/>
+        <rect x="318" y="28" width="72" height="60" rx="6" fill="none" stroke="#8B7CC4" stroke-width="1"/>
+        <text x="354" y="55" text-anchor="middle" font-size="9" fill="#C0B8E8" font-weight="500" font-family="'DM Sans',sans-serif">SEMINAR</text>
+        <text x="354" y="68" text-anchor="middle" font-size="9" fill="#C0B8E8" font-family="'DM Sans',sans-serif">HALL</text>
+        <!-- Stalls right -->
+        <g fill="#C8734A" opacity="0.65">
+          <rect x="320" y="100" width="22" height="16" rx="3"/><rect x="348" y="100" width="22" height="16" rx="3"/><rect x="374" y="100" width="22" height="16" rx="3"/>
+          <rect x="320" y="122" width="22" height="16" rx="3"/><rect x="348" y="122" width="22" height="16" rx="3"/><rect x="374" y="122" width="22" height="16" rx="3"/>
+          <rect x="320" y="144" width="22" height="16" rx="3"/><rect x="348" y="144" width="22" height="16" rx="3"/>
+        </g>
+        <rect x="374" y="144" width="22" height="16" rx="3" fill="#E07B3A" opacity="0.85"/>
+        <!-- Pause zone -->
+        <rect x="244" y="238" width="148" height="72" rx="8" fill="#D4A840" opacity="0.1"/>
+        <rect x="244" y="238" width="148" height="72" rx="8" fill="none" stroke="#C0A040" stroke-width="1" stroke-dasharray="4 3"/>
+        <text x="318" y="268" text-anchor="middle" font-size="9" fill="#C8A840" font-family="'DM Sans',sans-serif">Pause Zone</text>
+        <g fill="#E07B3A" opacity="0.8">
+          <rect x="254" y="278" width="22" height="16" rx="3"/><rect x="282" y="278" width="22" height="16" rx="3"/>
+          <rect x="310" y="278" width="22" height="16" rx="3"/><rect x="338" y="278" width="22" height="16" rx="3"/>
+          <rect x="366" y="278" width="22" height="16" rx="3"/>
+        </g>
+        <!-- Flow arrows -->
+        <path d="M62 285 L 62 248" fill="none" stroke="#C8734A" stroke-width="2" stroke-dasharray="5 3" opacity="0.7" marker-end="url(#a)"/>
+        <path d="M 100 196 L 100 178" fill="none" stroke="#C8734A" stroke-width="2" stroke-dasharray="5 3" opacity="0.7" marker-end="url(#a)"/>
+        <path d="M 230 100 L 244 100" fill="none" stroke="#C8734A" stroke-width="2" stroke-dasharray="5 3" opacity="0.7" marker-end="url(#a)"/>
+        <path d="M 278 228 L 278 238" fill="none" stroke="#C8734A" stroke-width="2" stroke-dasharray="5 3" opacity="0.7" marker-end="url(#a)"/>
+        <defs>
+          <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- Congestion circles -->
+        <circle cx="60" cy="295" r="14" fill="#E24B4A" opacity="0.15"/>
+        <circle cx="278" cy="165" r="12" fill="#E24B4A" opacity="0.1"/>
+        <!-- Hydration -->
+        <circle cx="232" cy="188" r="6" fill="#5B9EC9" opacity="0.85"/>
+        <text x="232" y="205" text-anchor="middle" font-size="7" fill="#5B9EC9" font-family="'DM Sans',sans-serif">H₂O</text>
+        <!-- North -->
+        <polygon points="386,20 390,34 386,31 382,34" fill="#C8A840" opacity="0.7"/>
+        <text x="386" y="40" text-anchor="middle" font-size="9" fill="#C8A840" font-family="'DM Sans',sans-serif">N</text>
+      </svg>
+    </div>
+    <div class="map-legend">
+      <div class="legend-item" data-zone="lawn2">
+        <div class="legend-dot" style="background:#5A9068"></div>
+        <div><div class="legend-name">Lawn 2 — Heritage Craft Zone</div><div class="legend-desc">40 artisan stalls · Textiles, weaving, regional crafts · Slower immersive browsing</div></div>
+      </div>
+      <div class="legend-item" data-zone="lawn1">
+        <div class="legend-dot" style="background:#7AB88A"></div>
+        <div><div class="legend-name">Lawn 1 — Interactive Craft Zone</div><div class="legend-desc">30 stalls · Live demos · Workshops · Photo spots · First impression after Gate 4</div></div>
+      </div>
+      <div class="legend-item" data-zone="stage">
+        <div class="legend-dot" style="background:#C8734A"></div>
+        <div><div class="legend-name">Open Stage</div><div class="legend-desc">Cultural anchor · Folk performances · Crowd redistribution node</div></div>
+      </div>
+      <div class="legend-item" data-zone="pause">
+        <div class="legend-dot" style="background:#D4A840"></div>
+        <div><div class="legend-name">Pause Zone + Food Cluster</div><div class="legend-desc">13 food stalls · Shaded seating · Crowd decompression area</div></div>
+      </div>
+      <div class="legend-item" data-zone="seminar">
+        <div class="legend-dot" style="background:#8B7CC4"></div>
+        <div><div class="legend-name">Seminar Hall</div><div class="legend-desc">Artisan talks · Buyer-seller meets · Export sessions</div></div>
+      </div>
+      <div class="legend-item" data-zone="river">
+        <div class="legend-dot" style="background:#5B9EC9"></div>
+        <div><div class="legend-name">Riverfront Promenade</div><div class="legend-desc">Evening lantern walk · Art installations · Sensory edge experience</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZONES -->
+<section id="zones">
+  <div class="reveal">
+    <div class="section-tag">Experiential Zoning</div>
+    <h2 class="section-title">Six Distinct Worlds,<br>One Seamless Journey</h2>
+  </div>
+  <div class="zones-grid mt-3 reveal">
+    <div class="zone-card" style="--zone-color:#5A9068">
+      <div class="zone-icon">🌿</div>
+      <div class="zone-label">Upper Left · Zone A</div>
+      <div class="zone-name">Heritage Craft Lawn</div>
+      <div class="zone-desc">A slower, meditative browsing environment. Hand-picked artisans showcasing block printing, Ajrakh, Bagru, weaving, and regional heritage crafts. Staggered rows allow organic exploration.</div>
+      <span class="zone-count">40 artisan stalls</span>
+    </div>
+    <div class="zone-card" style="--zone-color:#7AB88A">
+      <div class="zone-icon">✋</div>
+      <div class="zone-label">Lower Left · Zone B</div>
+      <div class="zone-name">Interactive Craft Lawn</div>
+      <div class="zone-desc">High-energy, tactile, immersive. Visitors participate in live clay throwing, block print stamps, loom demos, and photo activations. The first impression after Gate 4 — designed to delight immediately.</div>
+      <span class="zone-count">30 artisan stalls + 5 food</span>
+    </div>
+    <div class="zone-card" style="--zone-color:#C8734A">
+      <div class="zone-icon">🎭</div>
+      <div class="zone-label">Centre Right · Zone C</div>
+      <div class="zone-name">Open Stage</div>
+      <div class="zone-desc">The cultural heartbeat of CHHAAP 2026. Folk performances, artisan showcases, and evening cultural shows draw crowds — and redistribute them organically across the site. Apron seating for 200.</div>
+      <span class="zone-count">Cultural anchor</span>
+    </div>
+    <div class="zone-card" style="--zone-color:#D4A840">
+      <div class="zone-icon">☕</div>
+      <div class="zone-label">Lower Right · Zone D</div>
+      <div class="zone-name">Pause Zone</div>
+      <div class="zone-desc">Decompression space designed to prevent crowd bottlenecks. Shaded seating pockets, soft installations, and the highest concentration of food stalls. Where visitors rest, recharge, and reconnect.</div>
+      <span class="zone-count">13 food stalls · Seating</span>
+    </div>
+    <div class="zone-card" style="--zone-color:#8B7CC4">
+      <div class="zone-icon">🗣</div>
+      <div class="zone-label">Far Right · Zone E</div>
+      <div class="zone-name">Seminar Hall</div>
+      <div class="zone-desc">Knowledge and commerce intersect here. Speaker sessions, artisan talks, buyer-seller meets, and export consultations. Scheduled programming drives intentional repeat movement across the site.</div>
+      <span class="zone-count">Knowledge node</span>
+    </div>
+    <div class="zone-card" style="--zone-color:#5B9EC9">
+      <div class="zone-icon">🌊</div>
+      <div class="zone-label">Northern Edge · Zone F</div>
+      <div class="zone-name">Riverfront Promenade</div>
+      <div class="zone-desc">Premium evening experience along the Sabarmati. Minimal stalls — instead, lantern art installations, lit pathways, and riverside seating. Incentivises full-site circulation and rewards exploration.</div>
+      <span class="zone-count">Sensory promenade</span>
+    </div>
+  </div>
+</section>
+
+<!-- TRAILS -->
+<section id="trails">
+  <div class="reveal">
+    <div class="section-tag">Curated Visitor Trails</div>
+    <h2 class="section-title">Choose Your Journey</h2>
+    <p class="section-body">Five hand-crafted routes through the exhibition — each optimised for a different type of visitor and interest.</p>
+  </div>
+  <div class="trails-tabs reveal">
+    <button class="trail-tab active" onclick="switchTrail('heritage')" style="background:#C8734A;color:var(--sand);border-color:#C8734A">🏺 Heritage Craft</button>
+    <button class="trail-tab" onclick="switchTrail('food')" style="">🍱 Food & Culture</button>
+    <button class="trail-tab" onclick="switchTrail('workshop')" style="">🎨 Workshop Trail</button>
+    <button class="trail-tab" onclick="switchTrail('textile')" style="">🧵 Textile Trail</button>
+    <button class="trail-tab" onclick="switchTrail('sustainable')" style="">🌱 Sustainable</button>
+  </div>
+
+  <!-- Heritage -->
+  <div class="trail-content active" id="trail-heritage">
+    <div class="trail-stops">
+      <div class="trail-stop">
+        <div class="trail-stop-left"><div class="trail-stop-num" style="background:#C8734A;color:var(--sand)">1</div><div class="trail-stop-line"></div></div>
+        <div class="trail-stop-text"><div class="trail-stop-name">Gate 4 Entry + QR Activation</div><div class="trail-stop-sub">Scan QR · Receive Heritage Trail guide on app · 2 min</div></div>
+      </div>
+      <div class="trail-stop">
+        <div class="trail-stop-left"><div class="trail-stop-num" style="background:#C8734A;color:var(--sand)">2</div><div class="trail-stop-line"></div></div>
+        <div class="trail-stop-text"><div class="trail-stop-name">Lawn 1 — Block Print Live Demo</div><div class="trail-stop-sub">Watch master printers at work · 20 min dwell</div></div>
+      </div>
+      <div class="trail-stop">
+        <div class="trail-stop-left"><div class="trail-stop-num" style="background:#C8734A;color:var(--sand)">3</div><div class="trail-stop-line"></div></div>
+        <div class="trail-stop-text"><div class="trail-stop-name">Heritage Storytelling Corner</div><div class="trail-stop-sub">Oral history installation · Artisan narrative wall</div></div>
+      </div>
+      <div class="trail-stop">
+        <div class="trail-stop-left"><div class="trail-stop-num" style="background:#C8734A;color:var(--sand)">4</div><div class="trail-stop-line"></div></div>
+        <div class="trail-stop-text"><div class="trail-stop-name">Lawn 2 — Heritage Stalls A–D</div><div class="trail-stop-sub">Ajrakh · Bagru · Dabu · Kantha · 30–40 min browse</div></div>
+      </div>
+      <div class="trail-stop">
+        <div class="trail-stop-left"><div class="trail-stop-num" style="background:#C8734A;color:var(--sand)">5</div><div class="trail-stop-line"></div></div>
+        <div class="trail-stop-text"><div class="trail-stop-name">Seminar Hall — Artisan Talk</div><div class="trail-stop-sub">Hear the craft story from the maker · 30 min</div></div>
+      </div>
+      <div class="trail-stop">
+        <div class="trail-stop-left"><div class="trail-stop-num" style="background:#C8734A;color:var(--sand)">6</div></div>
+        <div class="trail-stop-text"><div class="trail-stop-name">Riverfront Promenade + Exit</div><div class="trail-stop-sub">Lantern installations · Evening walk back · 15 min</div></div>
+      </div>
+    </div>
+    <div class="trail-info-card">
+      <h3>Heritage Craft Trail</h3>
+      <div class="trail-info-stat">⏱ ~2 hrs &nbsp;·&nbsp; 📍 6 stops &nbsp;·&nbsp; 🎯 Craft enthusiasts, buyers</div>
+      <div class="trail-info-body">The deepest immersive experience at CHHAAP 2026. This trail is designed for serious craft lovers and textile buyers — you'll move slowly, engage closely with artisans, and leave with a profound understanding of India's handcraft heritage. Includes a storytelling installation, artisan meet, and seminar session.</div>
+      <div class="trail-tag-row">
+        <span class="trail-tag" style="background:rgba(200,115,74,0.15);color:#8B3820">Block Print</span>
+        <span class="trail-tag" style="background:rgba(200,115,74,0.15);color:#8B3820">Ajrakh</span>
+        <span class="trail-tag" style="background:rgba(200,115,74,0.15);color:#8B3820">Kantha</span>
+        <span class="trail-tag" style="background:rgba(200,115,74,0.15);color:#8B3820">Heritage</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Food -->
+  <div class="trail-content" id="trail-food">
+    <div class="trail-stops">
+      <div class="trail-stop"><div class="trail-stop-left"><div class="trail-stop-num" style="background:#5A8A40;color:#fff">1</div><div class="trail-stop-line"></div></div><div class="trail-stop-text"><div class="trail-stop-name">Gate 4 Entry</div><div class="trail-stop-sub">Pick up Food Trail passport at entry kiosk</div></div></div>
+      <div class="trail-stop"><div class="trail-stop-left"><div class="trail-stop-num" style="background:#5A8A40;color:#fff">2</div><div class="trail-stop-line"></div></div><div class="trail-stop-text"><div class="trail-stop-name">Lawn 1 Street Food Corner</div><div class="trail-stop-sub">Regional street bites · Gujarati snacks · 20 min</div></div></div>
+      <div class="trail-stop"><div class="trail-stop-left"><div class="trail-stop-num" style="background:#5A8A40;color:#fff">3</div><div class="trail-stop-line"></div></div><div class="trail-stop-text"><div class="trail-stop-name">Open Stage Cultural Performance</div><div class="trail-stop-sub">Folk music with chai · 30 min</div></div></div>
+      <div class="trail-stop"><div class="trail-stop-left"><div class="trail-stop-num" style="background:#5A8A40;color:#fff">4</div><div class="trail-stop-line"></div></div><div class="trail-stop-text"><div class="trail-stop-name">Pause Zone Food Cluster</div><div class="trail-stop-sub">13 curated food stalls · Pan-India cuisines · 45 min</div></div></div>
+      <div class="trail-stop"><div class="trail-stop-left"><div class="trail-stop-num" style="background:#5A8A40;color:#fff">5</div></div><div class="trail-stop-text"><div class="trail-stop-name">Riverfront Sunset Chai</div><div class="trail-stop-sub">Riverside seating · End of trail stamp</div></div></div>
+    </div>
+    <div class="trail-info-card">
+      <h3>Food & Culture Trail</h3>
+      <div class="trail-info-stat">⏱ ~1.5 hrs &nbsp;·&nbsp; 📍 5 stops &nbsp;·&nbsp; 🎯 Families, casual visitors</div>
+      <div class="trail-info-body">Where craft meets cuisine. This trail pairs CHHAAP's folk performances with the best of its 18 food stalls — distributed across the site to create an organic, serendipitous food discovery experience. No single food court means every stop feels like a find.</div>
+      <div class="trail-tag-row">
+        <span class="trail-tag" style="background:rgba(90,138,64,0.15);color:#2A5010">Street Food</span>
+        <span class="trail-tag" style="background:rgba(90,138,64,0.15);color:#2A5010">Folk Music</span>
+        <span class="trail-tag" style="background:rgba(90,138,64,0.15);color:#2A5010">Regional Cuisine</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Workshop -->
+  <div class="trail-content" id="trail-workshop">
+    <div class="trail-stops">
+      <div class="trail-stop"><div class="trail-stop-left"><div class="trail-stop-num" style="background:#1A4080;color:#fff">1</div><div class="trail-stop-line"></div></div><div class="trail-stop-text"><div class="trail-stop-name">Gate 4 · Workshop Registration</div><div class="trail-stop-sub">Book workshop slots via app · Limited seats</div></div></div>
+      <div class="trail-stop"><div class="trail-stop-left"><div class="trail-stop-num" style="background:#1A4080;color:#fff">2</div><div class="trail-stop-line"></div></div><div class="trail-stop-text"><div class="trail-stop-name">Block Print Workshop — Lawn 1</div><div class="trail-stop-sub">Print your own tote · 45 min hands-on session</div></div></div>
+      <div class="trail-stop"><div class="trail-stop-left"><div class="trail-stop-num" style="background:#1A4080;color:#fff">3</div><div class="trail-stop-line"></div></div><div class="trail-stop-text"><div class="trail-stop-name">Pottery Demo — Central Area</div><div class="trail-stop-sub">Wheel throwing · Take your piece home · 30 min</div></div></div>
+      <div class="trail-stop"><div class="trail-stop-left"><div class="trail-stop-num" style="background:#1A4080;color:#fff">4</div><div class="trail-stop-line"></div></div><div class="trail-stop-text"><div class="trail-stop-name">Natural Dye Workshop — Lawn 2</div><div class="trail-stop-sub">Indigo, madder, turmeric dye session · 30 min</div></div></div>
+      <div class="trail-stop"><div class="trail-stop-left"><div class="trail-stop-num" style="background:#1A4080;color:#fff">5</div></div><div class="trail-stop-text"><div class="trail-stop-name">Certificate + Craft Passport Stamp</div><div class="trail-stop-sub">Digital completion badge via app</div></div></div>
+    </div>
+    <div class="trail-info-card">
+      <h3>Interactive Workshop Trail</h3>
+      <div class="trail-info-stat">⏱ ~2.5 hrs &nbsp;·&nbsp; 📍 5 stops &nbsp;·&nbsp; 🎯 Youth, students, makers</div>
+      <div class="trail-info-body">The most participatory trail at CHHAAP 2026. Visitors don't just watch — they make. Workshops have limited slots and must be pre-booked via the app. Designed especially for design students, NIFT visitors, and curious first-time craft explorers.</div>
+      <div class="trail-tag-row">
+        <span class="trail-tag" style="background:rgba(26,64,128,0.12);color:#1A3060">Block Print</span>
+        <span class="trail-tag" style="background:rgba(26,64,128,0.12);color:#1A3060">Pottery</span>
+        <span class="trail-tag" style="background:rgba(26,64,128,0.12);color:#1A3060">Natural Dye</span>
+        <span class="trail-tag" style="background:rgba(26,64,128,0.12);color:#1A3060">Hands-on</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Textile -->
+  <div class="trail-content" id="trail-textile">
+    <div class="trail-stops">
+      <div class="trail-stop"><div class="trail-stop-left"><div class="trail-stop-num" style="background:#7A2858;color:#fff">1</div><div class="trail-stop-line"></div></div><div class="trail-stop-text"><div class="trail-stop-name">Gate 4 · Textile Map Download</div><div class="trail-stop-sub">QR → Textile artisan directory</div></div></div>
+      <div class="trail-stop"><div class="trail-stop-left"><div class="trail-stop-num" style="background:#7A2858;color:#fff">2</div><div class="trail-stop-line"></div></div><div class="trail-stop-text"><div class="trail-stop-name">Lawn 1 — Woven Textiles Cluster</div><div class="trail-stop-sub">Handloom · Khadi · Ikat · Stalls E6–E12</div></div></div>
+      <div class="trail-stop"><div class="trail-stop-left"><div class="trail-stop-num" style="background:#7A2858;color:#fff">3</div><div class="trail-stop-line"></div></div><div class="trail-stop-text"><div class="trail-stop-name">Lawn 2 — Print Textile Zone</div><div class="trail-stop-sub">Block print · Batik · Screen print · Rows A–C</div></div></div>
+      <div class="trail-stop"><div class="trail-stop-left"><div class="trail-stop-num" style="background:#7A2858;color:#fff">4</div><div class="trail-stop-line"></div></div><div class="trail-stop-text"><div class="trail-stop-name">Embroidery Corner — Lawn 2 Upper</div><div class="trail-stop-sub">Kantha · Chikankari · Zari · Mirror work</div></div></div>
+      <div class="trail-stop"><div class="trail-stop-left"><div class="trail-stop-num" style="background:#7A2858;color:#fff">5</div></div><div class="trail-stop-text"><div class="trail-stop-name">Buyer Meet — Seminar Hall</div><div class="trail-stop-sub">Direct artisan-buyer facilitation session · 45 min</div></div></div>
+    </div>
+    <div class="trail-info-card">
+      <h3>Textile Trail</h3>
+      <div class="trail-info-stat">⏱ ~2 hrs &nbsp;·&nbsp; 📍 5 stops &nbsp;·&nbsp; 🎯 Buyers, retailers, designers</div>
+      <div class="trail-info-body">A sourcing-first trail for fashion buyers, retailers, and textile designers. Curated textile artisan clusters are mapped by technique — woven, printed, embroidered — to make product discovery efficient. Ends with a facilitated buyer-artisan meet at the Seminar Hall.</div>
+      <div class="trail-tag-row">
+        <span class="trail-tag" style="background:rgba(122,40,88,0.12);color:#7A2858">Handloom</span>
+        <span class="trail-tag" style="background:rgba(122,40,88,0.12);color:#7A2858">Block Print</span>
+        <span class="trail-tag" style="background:rgba(122,40,88,0.12);color:#7A2858">Embroidery</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sustainable -->
+  <div class="trail-content" id="trail-sustainable">
+    <div class="trail-stops">
+      <div class="trail-stop"><div class="trail-stop-left"><div class="trail-stop-num" style="background:#1A5A38;color:#fff">1</div><div class="trail-stop-line"></div></div><div class="trail-stop-text"><div class="trail-stop-name">Gate 4 · Eco Pledge Activation</div><div class="trail-stop-sub">Plant a seed · Receive eco-trail tag</div></div></div>
+      <div class="trail-stop"><div class="trail-stop-left"><div class="trail-stop-num" style="background:#1A5A38;color:#fff">2</div><div class="trail-stop-line"></div></div><div class="trail-stop-text"><div class="trail-stop-name">Natural Material Stalls — Lawn 1</div><div class="trail-stop-sub">Bamboo · Jute · Terracotta · Banana fibre</div></div></div>
+      <div class="trail-stop"><div class="trail-stop-left"><div class="trail-stop-num" style="background:#1A5A38;color:#fff">3</div><div class="trail-stop-line"></div></div><div class="trail-stop-text"><div class="trail-stop-name">Upcycled Craft Zone — Lawn 2</div><div class="trail-stop-sub">Zero-waste craft · Recycled textile art · Installations</div></div></div>
+      <div class="trail-stop"><div class="trail-stop-left"><div class="trail-stop-num" style="background:#1A5A38;color:#fff">4</div><div class="trail-stop-line"></div></div><div class="trail-stop-text"><div class="trail-stop-name">Organic Food Stalls — Pause Zone</div><div class="trail-stop-sub">Farm-to-table · Millets · Natural beverages</div></div></div>
+      <div class="trail-stop"><div class="trail-stop-left"><div class="trail-stop-num" style="background:#1A5A38;color:#fff">5</div></div><div class="trail-stop-text"><div class="trail-stop-name">Riverfront — Eco Art Installation</div><div class="trail-stop-sub">Recycled material sculpture garden · Evening lit</div></div></div>
+    </div>
+    <div class="trail-info-card">
+      <h3>Sustainable Craft Trail</h3>
+      <div class="trail-info-stat">⏱ ~1.5 hrs &nbsp;·&nbsp; 📍 5 stops &nbsp;·&nbsp; 🎯 Conscious consumers, Gen Z</div>
+      <div class="trail-info-body">For the environmentally conscious visitor. This trail spotlights zero-waste makers, natural material artisans, and upcycled art installations. Ends with the riverfront eco-art walk — a curated installation garden made entirely from reclaimed materials.</div>
+      <div class="trail-tag-row">
+        <span class="trail-tag" style="background:rgba(26,90,56,0.12);color:#1A5A38">Zero Waste</span>
+        <span class="trail-tag" style="background:rgba(26,90,56,0.12);color:#1A5A38">Natural Materials</span>
+        <span class="trail-tag" style="background:rgba(26,90,56,0.12);color:#1A5A38">Upcycled</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule">
+  <div class="reveal">
+    <div class="section-tag">Event Schedule</div>
+    <h2 class="section-title">Three Days of Living Craft</h2>
+  </div>
+  <div class="schedule-grid mt-3 reveal">
+    <div class="schedule-block">
+      <div class="sch-time">Day 1 · 11:00</div>
+      <div class="sch-name">Opening Ceremony</div>
+      <div class="sch-loc">📍 Open Stage</div>
+      <span class="sch-tag" style="background:#FBE8D0;color:#8B3820">Ceremony</span>
+    </div>
+    <div class="schedule-block">
+      <div class="sch-time">Day 1 · 13:00</div>
+      <div class="sch-name">Block Print Demo</div>
+      <div class="sch-loc">📍 Lawn 1 North</div>
+      <span class="sch-tag" style="background:#E8F0F8;color:#1A4080">Workshop</span>
+    </div>
+    <div class="schedule-block">
+      <div class="sch-time">Day 1 · 17:00</div>
+      <div class="sch-name">Folk Performance</div>
+      <div class="sch-loc">📍 Open Stage</div>
+      <span class="sch-tag" style="background:#F0EEF8;color:#3A307A">Cultural</span>
+    </div>
+    <div class="schedule-block">
+      <div class="sch-time">Day 1 · 19:00</div>
+      <div class="sch-name">Lantern Walk</div>
+      <div class="sch-loc">📍 Riverfront Path</div>
+      <span class="sch-tag" style="background:#E1F5EE;color:#085041">Experience</span>
+    </div>
+    <div class="schedule-block">
+      <div class="sch-time">Day 2 · 10:00</div>
+      <div class="sch-name">Natural Dye Workshop</div>
+      <div class="sch-loc">📍 Lawn 2 · Station D3</div>
+      <span class="sch-tag" style="background:#E8F0F8;color:#1A4080">Workshop</span>
+    </div>
+    <div class="schedule-block">
+      <div class="sch-time">Day 2 · 15:00</div>
+      <div class="sch-name">Buyer-Seller Meet</div>
+      <div class="sch-loc">📍 Seminar Hall</div>
+      <span class="sch-tag" style="background:#FAEEDA;color:#633806">Business</span>
+    </div>
+    <div class="schedule-block">
+      <div class="sch-time">Day 2 · 18:00</div>
+      <div class="sch-name">Export Consultation</div>
+      <div class="sch-loc">📍 Seminar Hall</div>
+      <span class="sch-tag" style="background:#FAEEDA;color:#633806">Business</span>
+    </div>
+    <div class="schedule-block">
+      <div class="sch-time">Day 3 · 12:00</div>
+      <div class="sch-name">Pottery Workshop</div>
+      <div class="sch-loc">📍 Lawn 1 Central</div>
+      <span class="sch-tag" style="background:#E8F0F8;color:#1A4080">Workshop</span>
+    </div>
+    <div class="schedule-block">
+      <div class="sch-time">Day 3 · 16:00</div>
+      <div class="sch-name">Cultural Finale Show</div>
+      <div class="sch-loc">📍 Open Stage</div>
+      <span class="sch-tag" style="background:#F0EEF8;color:#3A307A">Cultural</span>
+    </div>
+    <div class="schedule-block">
+      <div class="sch-time">Day 3 · 18:30</div>
+      <div class="sch-name">Closing Ceremony</div>
+      <div class="sch-loc">📍 Riverfront Stage</div>
+      <span class="sch-tag" style="background:#FBE8D0;color:#8B3820">Ceremony</span>
+    </div>
+  </div>
+</section>
+
+<!-- DIGITAL NAV -->
+<section id="digital">
+  <div class="reveal">
+    <div class="section-tag">Smart Navigation</div>
+    <h2 class="section-title">CHHAAP in Your Pocket</h2>
+    <p class="section-body">Scan a QR at Gate 4 and unlock a personalised exhibition guide — crowd-aware routing, artisan discovery, workshop booking, and your digital craft passport.</p>
+  </div>
+  <div class="digital-grid mt-3 reveal">
+    <div>
+      <div class="phone-mockup">
+        <div class="phone-notch"></div>
+        <div class="phone-screen-wrap">
+          <div class="app-header">
+            <span class="app-header-title">CHHAAP '26</span>
+            <div class="app-header-icon">C</div>
+          </div>
+          <div class="app-you-are-here">📍 You are near Gate 4 — Lawn 1</div>
+          <div class="app-section-label">Suggested trails for you</div>
+          <div class="app-trail-item" onclick="this.style.background='rgba(200,115,74,0.2)'">🏺 Heritage Craft Trail <span>40 min →</span></div>
+          <div class="app-trail-item" onclick="this.style.background='rgba(200,115,74,0.2)'">🧵 Textile Trail <span>30 min →</span></div>
+          <div class="app-trail-item" onclick="this.style.background='rgba(200,115,74,0.2)'">🎨 Workshop Trail <span>45 min →</span></div>
+          <div class="app-section-label">Live updates</div>
+          <div class="app-alert">⚠ High crowd near Stage — Food Trail rerouted via Lawn 2 path</div>
+          <div class="app-section-label">Nearby artisans</div>
+          <div class="app-trail-item">Ritu Ben · Block Print · Stall E3 <span>20m</span></div>
+          <div class="app-trail-item">Mohan Kharad · Pottery · B4 <span>45m</span></div>
+          <div class="app-nav">
+            <div class="app-nav-item act"><div>🗺</div>Map</div>
+            <div class="app-nav-item"><div>🔍</div>Find</div>
+            <div class="app-nav-item"><div>📅</div>Events</div>
+            <div class="app-nav-item"><div>♡</div>Saved</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="features-list">
+      <div class="feature-item">
+        <div class="feature-icon">📲</div>
+        <div><div class="feature-name">QR Entry Activation</div><div class="feature-desc">Scan at Gate 4 or any of 4 interior kiosks. Instantly launches your personalised route based on a quick interest profile.</div></div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🔍</div>
+        <div><div class="feature-name">Artisan Discovery</div><div class="feature-desc">Browse live artisan profiles, bookmark favourites, and get turn-by-turn directions to any stall across the site.</div></div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🚦</div>
+        <div><div class="feature-name">Crowd-Aware Routing</div><div class="feature-desc">Real-time congestion overlays reroute visitors away from bottlenecks at entry and stage — automatically.</div></div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📅</div>
+        <div><div class="feature-name">Workshop Booking</div><div class="feature-desc">Pre-book limited-seat workshops. Receive push alerts when a demo is about to start near you.</div></div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🏅</div>
+        <div><div class="feature-name">Digital Craft Passport</div><div class="feature-desc">Visit all 5 zones, collect stamps, earn a CHHAAP 2026 badge. A gamified mechanic that drives full-site circulation.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section id="register">
+  <div class="register-inner reveal">
+    <div>
+      <div class="section-tag">For Artisans & Vendors</div>
+      <h2 class="section-title">Claim Your Space at CHHAAP 2026</h2>
+      <p class="section-body">Join 100+ artisans from across India. Limited stalls available across 5 themed zones. Early registration closes January 2026.</p>
+      <div style="margin-top:1.5rem; display:flex; flex-direction:column; gap:10px;">
+        <div style="font-size:0.82rem; color:rgba(245,236,216,0.6)">✓ Stall + branding support</div>
+        <div style="font-size:0.82rem; color:rgba(245,236,216,0.6)">✓ Digital artisan profile on the app</div>
+        <div style="font-size:0.82rem; color:rgba(245,236,216,0.6)">✓ Access to buyer-seller meet sessions</div>
+        <div style="font-size:0.82rem; color:rgba(245,236,216,0.6)">✓ Featured on Heritage/Textile Trail map</div>
+      </div>
+    </div>
+    <div>
+      <div class="register-form">
+        <input class="form-input" type="text" placeholder="Your name / workshop name" id="reg-name">
+        <input class="form-input" type="email" placeholder="Email address" id="reg-email">
+        <input class="form-input" type="tel" placeholder="Phone number" id="reg-phone">
+        <select class="form-select" id="reg-craft">
+          <option value="">Select your craft category</option>
+          <option>Textiles — Block Print / Ajrakh / Batik</option>
+          <option>Textiles — Handloom / Weave / Khadi</option>
+          <option>Textiles — Embroidery / Kantha / Zari</option>
+          <option>Pottery & Ceramics</option>
+          <option>Handmade Accessories & Jewellery</option>
+          <option>Natural / Sustainable Craft</option>
+          <option>Regional Heritage Craft</option>
+          <option>Food Stall</option>
+          <option>Other Craft</option>
+        </select>
+        <select class="form-select" id="reg-zone">
+          <option value="">Preferred zone</option>
+          <option>Lawn 1 — Interactive Craft Zone</option>
+          <option>Lawn 2 — Heritage Craft Zone</option>
+          <option>Stage Perimeter Area</option>
+          <option>Pause Zone / Food Cluster</option>
+          <option>No preference</option>
+        </select>
+        <button class="form-btn" onclick="submitForm()">Submit Registration Interest →</button>
+        <div class="success-msg" id="success-msg">🎉 Thank you! We'll be in touch within 5 working days.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">CHHAAP 2026</div>
+    <div class="footer-tagline">An experiential celebration of India's living craft traditions — where heritage meets the hands that keep it alive.<br><br>Sabarmati Riverfront · Ahmedabad · Gujarat</div>
+  </div>
+  <div>
+    <div class="footer-col-title">Navigate</div>
+    <div class="footer-links">
+      <a href="#map-section">Site Masterplan</a>
+      <a href="#zones">Zones</a>
+      <a href="#trails">Experience Trails</a>
+      <a href="#schedule">Event Schedule</a>
+      <a href="#digital">Smart Navigation</a>
+    </div>
+  </div>
+  <div>
+    <div class="footer-col-title">Participate</div>
+    <div class="footer-links">
+      <a href="#register">Register as Artisan</a>
+      <a href="#register">Register Food Stall</a>
+      <a href="#digital">Download Trail Guide</a>
+      <a href="#schedule">Workshop Bookings</a>
+      <a href="#map-section">Visitor Information</a>
+    </div>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2026 CHHAAP Exhibition · Ahmedabad · All rights reserved</p>
+  <p>Built with ❤ for India's craft community</p>
+</div>
+
+<script>
+// NAV scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Hamburger menu
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.add('open');
+});
+document.getElementById('closeMenu').addEventListener('click', closeMobileMenu);
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// Trail switching
+function switchTrail(id) {
+  document.querySelectorAll('.trail-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.trail-tab').forEach(el => {
+    el.classList.remove('active');
+    el.style.background = 'transparent';
+    el.style.color = 'rgba(245,236,216,0.6)';
+    el.style.borderColor = 'rgba(245,236,216,0.2)';
+  });
+  document.getElementById('trail-' + id).classList.add('active');
+  const colors = {heritage:'#C8734A', food:'#5A8A40', workshop:'#1A4080', textile:'#7A2858', sustainable:'#1A5A38'};
+  event.target.classList.add('active');
+  event.target.style.background = colors[id];
+  event.target.style.color = '#fff';
+  event.target.style.borderColor = colors[id];
+}
+
+// Map legend interactivity
+document.querySelectorAll('.legend-item').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.legend-item').forEach(el => el.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+
+// Form submission
+function submitForm() {
+  const name = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const craft = document.getElementById('reg-craft').value;
+  if (!name || !email || !craft) {
+    alert('Please fill in your name, email, and craft category.');
+    return;
+  }
+  document.getElementById('success-msg').style.display = 'block';
+  document.getElementById('reg-name').value = '';
+  document.getElementById('reg-email').value = '';
+  document.getElementById('reg-phone').value = '';
+  document.getElementById('reg-craft').value = '';
+  document.getElementById('reg-zone').value = '';
+}
+</script>
+</body>
+</html>
